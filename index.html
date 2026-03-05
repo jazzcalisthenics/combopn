@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Jazz Calisthenics — O Bundle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────
+   ROOT
+───────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+
+:root{
+  --ink:   #0A0907;
+  --paper: #F2ECE2;
+  --cream: #EAE3D8;
+  --blue:  #1847CC;
+  --blue2: #0F35A0;
+  --gold:  #B8841E;
+  --gold2: #D4A535;
+  --red:   #C02B2B;
+  --dim:   #6B6359;
+  --rule:  #CCC5B5;
+
+  --f-display: 'Bebas Neue', sans-serif;
+  --f-serif:   'Cormorant Garamond', serif;
+  --f-mono:    'IBM Plex Mono', monospace;
+}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-mono);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* grain */
+body::after{
+  content:'';
+  position:fixed;inset:0;z-index:9900;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+  opacity:.4;mix-blend-mode:multiply;
+}
+
+/* custom cursor */
+#c1,#c2{position:fixed;border-radius:50%;pointer-events:none;z-index:9800;transform:translate(-50%,-50%)}
+#c1{width:7px;height:7px;background:var(--blue);transition:width .15s,height .15s,background .15s}
+#c2{width:26px;height:26px;border:1px solid rgba(24,71,204,.35);transition:left .1s ease-out,top .1s ease-out}
+
+/* ─────────────────────────────────────
+   NAV
+───────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:600;
+  height:52px;padding:0 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .3s,border-color .3s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(242,236,226,.96);
+  border-color:var(--rule);
+  backdrop-filter:blur(8px);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--f-display);font-size:15px;letter-spacing:3px;
+  color:var(--ink);text-decoration:none;
+}
+.nav-disc{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--blue);flex-shrink:0;
+}
+.nav-offer{
+  display:flex;align-items:center;gap:18px;
+}
+.nav-was{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:1px;
+  color:var(--dim);text-decoration:line-through;
+}
+.nav-cta{
+  background:var(--ink);color:var(--paper);
+  font-family:var(--f-display);font-size:14px;letter-spacing:2.5px;
+  text-decoration:none;padding:9px 22px;
+  transition:background .15s;
+}
+.nav-cta:hover{background:var(--blue)}
+
+/* ─────────────────────────────────────
+   TICKER
+───────────────────────────────────── */
+.ticker{
+  position:fixed;bottom:0;left:0;right:0;z-index:600;
+  height:34px;background:var(--blue);overflow:hidden;
+  border-top:1px solid var(--blue2);
+}
+.ticker-track{
+  display:flex;align-items:center;gap:32px;
+  white-space:nowrap;animation:scroll-left 24s linear infinite;
+}
+.t-sep{color:rgba(255,255,255,.15)}
+.t-item{
+  font-family:var(--f-mono);font-size:8px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.45);flex-shrink:0;
+}
+.t-item strong{color:rgba(255,255,255,.9)}
+@keyframes scroll-left{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* ─────────────────────────────────────
+   HERO — full bleed two-column
+───────────────────────────────────── */
+.hero{
+  min-height:100vh;padding-top:52px;
+  display:grid;grid-template-columns:54% 46%;
+}
+
+/* LEFT — blue, typography-forward */
+.hero-l{
+  background:var(--blue);
+  padding:56px 52px 48px;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.hero-l::before{
+  content:'';position:absolute;
+  width:600px;height:600px;border-radius:50%;
+  bottom:-260px;right:-200px;
+  border:1px solid rgba(255,255,255,.05);
+  pointer-events:none;
+}
+.hero-l::after{
+  content:'';position:absolute;
+  width:320px;height:320px;border-radius:50%;
+  bottom:-80px;right:-50px;
+  border:1px solid rgba(255,255,255,.04);
+  pointer-events:none;
+}
+
+.hero-eyebrow{
+  font-family:var(--f-mono);font-size:8px;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;
+  color:rgba(255,255,255,.28);
+  display:flex;align-items:center;gap:12px;
+  opacity:0;animation:fade-up .6s .1s ease forwards;
+}
+.hero-eyebrow::before{
+  content:'';display:block;width:28px;height:1px;
+  background:rgba(255,255,255,.2);
+}
+
+.hero-h1{
+  font-family:var(--f-display);
+  font-size:clamp(5.5rem,10vw,13rem);
+  line-height:.82;letter-spacing:-1px;text-transform:uppercase;
+  color:#fff;
+  opacity:0;animation:fade-up .8s .2s ease forwards;
+}
+.hero-h1 .stroke{
+  color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,.18);
+  display:block;
+}
+.hero-h1 .gold{color:var(--gold2);display:block}
+
+.hero-sub{
+  font-family:var(--f-serif);font-size:clamp(1.05rem,1.7vw,1.4rem);
+  font-style:italic;line-height:1.55;
+  color:rgba(255,255,255,.58);max-width:380px;
+  opacity:0;animation:fade-up .8s .32s ease forwards;
+}
+
+/* offer block */
+.hero-offer{
+  opacity:0;animation:fade-up .8s .46s ease forwards;
+}
+.offer-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(255,255,255,.15);
+  padding:6px 13px;margin-bottom:14px;
+  font-family:var(--f-mono);font-size:8px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6);
+}
+.offer-badge::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--gold2);animation:blink 1.6s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+.price-row{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
+.price-was{
+  font-family:var(--f-mono);font-size:12px;
+  color:rgba(255,255,255,.22);text-decoration:line-through;letter-spacing:1px;
+}
+.price-save{
+  background:var(--gold);color:var(--ink);
+  font-family:var(--f-mono);font-size:8px;font-weight:700;
+  letter-spacing:2px;padding:3px 8px;
+}
+.price-main{
+  font-family:var(--f-display);
+  font-size:clamp(5.5rem,9vw,11rem);
+  line-height:.88;letter-spacing:-3px;color:#fff;
+}
+.price-main sup{
+  font-size:2.2rem;vertical-align:super;
+  color:rgba(255,255,255,.5);
+  display:inline-block;margin-top:10px;
+}
+.price-leg{
+  font-family:var(--f-mono);font-size:8px;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(255,255,255,.22);
+  margin-bottom:18px;
+}
+
+.btn-primary{
+  display:inline-flex;align-items:center;gap:14px;
+  background:var(--paper);color:var(--ink);
+  font-family:var(--f-display);font-size:clamp(16px,2vw,22px);
+  letter-spacing:3px;text-transform:uppercase;
+  text-decoration:none;padding:18px 34px;
+  transition:all .2s;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-arrow{transition:transform .25s}
+.btn-primary:hover .btn-arrow{transform:translateX(8px)}
+
+.hero-guar{
+  margin-top:10px;
+  font-family:var(--f-mono);font-size:8px;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.2);
+}
+
+/* RIGHT — dark, vinyl + tracklist */
+.hero-r{
+  background:var(--ink);
+  display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;
+}
+.hero-cat{
+  position:absolute;top:28px;right:26px;
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,.1);writing-mode:vertical-rl;transform:rotate(180deg);
+}
+
+/* vinyl record */
+.vinyl-wrap{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-55%);
+  pointer-events:none;
+}
+.vinyl{
+  width:clamp(240px,34vw,420px);
+  height:clamp(240px,34vw,420px);
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 10%, rgba(24,71,204,.25) 10.5%, transparent 11%),
+    repeating-conic-gradient(
+      from 0deg,
+      #0a0907 0deg .8deg,
+      #141210 .8deg 1.6deg
+    );
+  animation:vinyl-spin 22s linear infinite;
+  box-shadow:0 0 60px rgba(0,0,0,.9),inset 0 0 30px rgba(0,0,0,.6);
+  position:relative;
+}
+.vinyl::after{
+  content:'';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:22%;height:22%;border-radius:50%;
+  background:var(--blue);
+  box-shadow:0 0 0 2px #050504,0 0 0 4px rgba(24,71,204,.4),0 0 24px rgba(24,71,204,.5);
+}
+@keyframes vinyl-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* tracklist */
+.tracklist{
+  position:relative;z-index:2;
+  padding:26px 32px;border-top:1px solid rgba(255,255,255,.05);
+}
+.tl-hd{
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,.16);margin-bottom:16px;
+}
+.track{
+  display:flex;justify-content:space-between;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);gap:10px;
+}
+.track-num{font-family:var(--f-mono);font-size:7px;color:rgba(255,255,255,.12);min-width:18px}
+.track-name{
+  font-family:var(--f-display);font-size:clamp(.9rem,1.4vw,1.25rem);
+  letter-spacing:.5px;color:rgba(255,255,255,.7);flex:1;
+}
+.track-tag{
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--gold2);flex-shrink:0;
+}
+
+/* label bar */
+.label-bar{
+  background:var(--ink);
+  border-top:3px solid var(--blue);
+  padding:14px 40px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.lb-item{
+  font-family:var(--f-mono);font-size:7.5px;letter-spacing:2.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.2);
+}
+.lb-item strong{color:var(--gold2)}
+.lb-dot{color:rgba(255,255,255,.08)}
+
+/* ─────────────────────────────────────
+   SECTION BOILERPLATE
+───────────────────────────────────── */
+.section{padding:96px 40px;position:relative}
+.section-inner{max-width:1160px;margin:0 auto}
+
+.section-header{
+  display:flex;align-items:flex-end;gap:24px;
+  padding-bottom:18px;margin-bottom:64px;
+  border-bottom:2px solid currentColor;
+}
+.sh-num{
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--dim);writing-mode:vertical-lr;
+  transform:rotate(180deg);padding-bottom:3px;
+}
+.sh-text{}
+.sh-title{
+  font-family:var(--f-display);
+  font-size:clamp(3rem,6vw,7.5rem);
+  line-height:.85;letter-spacing:-2px;text-transform:uppercase;
+}
+.sh-title em{font-style:normal;color:var(--blue)}
+.sh-title .g{color:var(--gold)}
+.sh-sub{
+  font-family:var(--f-serif);font-style:italic;
+  font-size:clamp(.95rem,1.4vw,1.15rem);
+  color:var(--dim);margin-top:10px;line-height:1.65;
+}
+
+/* DARK section */
+.section.dark{background:var(--ink);color:var(--paper)}
+.section.dark .section-header{border-color:rgba(255,255,255,.08)}
+.section.dark .sh-num{color:rgba(255,255,255,.18)}
+.section.dark .sh-title{color:var(--paper)}
+.section.dark .sh-title em{color:var(--gold2)}
+.section.dark .sh-sub{color:rgba(255,255,255,.35)}
+
+/* ─────────────────────────────────────
+   MANIFESTO — o que é o Jazz Calisthenics
+───────────────────────────────────── */
+.manifesto-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;background:var(--rule);
+}
+.mf-panel{
+  background:var(--paper);padding:52px 48px;
+  position:relative;overflow:hidden;
+}
+.mf-panel.dark-panel{
+  background:var(--ink);
+}
+.mf-panel.full{grid-column:span 2;background:var(--ink)}
+.mf-eyebrow{
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+}
+.mf-eyebrow::after{content:'';flex:1;height:1px;background:rgba(184,132,30,.15)}
+.mf-h{
+  font-family:var(--f-display);
+  font-size:clamp(2.8rem,5vw,6rem);
+  line-height:.87;letter-spacing:-2px;text-transform:uppercase;
+  color:var(--paper);margin-bottom:22px;
+}
+.mf-h em{color:var(--gold2);font-style:normal}
+.mf-p{
+  font-family:var(--f-mono);font-size:.83rem;line-height:1.95;
+  color:rgba(255,255,255,.42);max-width:480px;
+}
+.mf-p strong{color:rgba(255,255,255,.82)}
+.mf-quote{
+  font-family:var(--f-serif);font-size:clamp(1.1rem,1.9vw,1.65rem);
+  font-style:italic;color:rgba(255,255,255,.55);
+  line-height:1.5;
+  border-left:3px solid var(--blue);padding-left:24px;
+  margin-top:32px;
+}
+.mf-quote-attr{
+  display:block;margin-top:14px;
+  font-family:var(--f-mono);font-size:7px;font-style:normal;
+  letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.2);
+}
+
+.mf-panel.light-panel .mf-h-light{
+  font-family:var(--f-display);
+  font-size:clamp(2rem,3.5vw,3.5rem);
+  line-height:.9;letter-spacing:-1px;text-transform:uppercase;
+  color:var(--ink);margin-bottom:16px;
+}
+.mf-panel.light-panel .mf-tag{
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--dim);margin-bottom:14px;
+}
+.mf-panel.light-panel .mf-p-light{
+  font-family:var(--f-mono);font-size:.82rem;line-height:1.9;
+  color:var(--dim);
+}
+.mf-panel.light-panel .mf-p-light strong{color:var(--ink)}
+.mf-panel.light-panel .mf-link{
+  display:inline-block;margin-top:18px;
+  font-family:var(--f-serif);font-style:italic;
+  font-size:.95rem;color:var(--blue);
+  border-bottom:1px solid rgba(24,71,204,.25);padding-bottom:2px;
+}
+
+/* ─────────────────────────────────────
+   PROBLEMA — o mecanismo real
+───────────────────────────────────── */
+.problem-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;background:var(--rule);
+}
+.problem-card{
+  background:var(--paper);padding:44px 42px;
+  position:relative;overflow:hidden;
+  transition:background .2s;
+}
+.problem-card:hover{background:var(--cream)}
+.pc-ghost{
+  position:absolute;bottom:-18px;right:-10px;
+  font-family:var(--f-display);font-size:15rem;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(0,0,0,.03);
+  pointer-events:none;transition:opacity .3s;
+}
+.problem-card:hover .pc-ghost{-webkit-text-stroke-color:rgba(24,71,204,.05)}
+.pc-hormone{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;color:var(--blue);
+  margin-bottom:14px;
+}
+.pc-hormone::before{content:'';width:14px;height:1px;background:var(--blue)}
+.pc-scene{
+  font-family:var(--f-serif);font-size:clamp(1.1rem,1.9vw,1.55rem);
+  font-style:italic;line-height:1.45;color:var(--ink);
+  margin-bottom:16px;
+}
+.pc-scene strong{font-style:normal}
+.pc-mechanism{
+  font-family:var(--f-mono);font-size:.82rem;line-height:1.95;
+  color:var(--dim);
+}
+.pc-mechanism strong{color:var(--ink)}
+.pc-solution{
+  display:inline-block;margin-top:16px;
+  font-family:var(--f-serif);font-style:italic;font-size:.9rem;
+  color:var(--blue);border-bottom:1px solid rgba(24,71,204,.2);
+  padding-bottom:2px;
+}
+
+/* ─────────────────────────────────────
+   STATS
+───────────────────────────────────── */
+.stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--blue2);
+}
+.stat{
+  background:var(--blue);padding:38px 22px;text-align:center;
+  transition:background .2s;cursor:default;
+}
+.stat:hover{background:var(--blue2)}
+.stat-n{
+  font-family:var(--f-display);
+  font-size:clamp(2.8rem,5vw,5rem);
+  line-height:1;letter-spacing:-2px;color:#fff;
+  margin-bottom:8px;transition:transform .2s;
+}
+.stat:hover .stat-n{transform:scale(1.06)}
+.stat-l{
+  font-family:var(--f-mono);font-size:7.5px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.4);line-height:1.85;
+}
+
+/* ─────────────────────────────────────
+   DOR — set list escuro
+───────────────────────────────────── */
+.dor-list{border-top:1px solid rgba(255,255,255,.07)}
+.dor-item{
+  display:grid;grid-template-columns:64px 1fr;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  transition:background .2s;
+}
+.dor-item:hover{background:rgba(255,255,255,.02)}
+.dor-num{
+  display:flex;align-items:center;justify-content:center;
+  border-right:1px solid rgba(255,255,255,.05);
+  font-family:var(--f-display);font-size:2.2rem;
+  color:rgba(255,255,255,.06);
+  transition:all .25s;
+}
+.dor-item:hover .dor-num{background:var(--blue);color:#fff}
+.dor-body{padding:30px 36px}
+.dor-title{
+  font-family:var(--f-display);
+  font-size:clamp(1rem,1.9vw,1.65rem);
+  letter-spacing:.3px;text-transform:uppercase;
+  color:var(--paper);margin-bottom:12px;line-height:1;
+}
+.dor-copy{
+  font-family:var(--f-mono);font-size:.82rem;
+  line-height:1.95;color:rgba(255,255,255,.38);
+}
+.dor-copy strong{color:rgba(255,255,255,.75)}
+.dor-flag{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:12px;font-family:var(--f-mono);font-size:7px;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold2);
+}
+.dor-flag::before{content:'♩';font-size:11px}
+
+/* ─────────────────────────────────────
+   VOLUMES — dois LP sleeves lado a lado
+───────────────────────────────────── */
+.vol-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;background:var(--rule);
+}
+.vol-card{
+  background:var(--paper);display:flex;
+  flex-direction:column;overflow:hidden;
+  transition:background .2s;
+}
+.vol-card:hover{background:var(--cream)}
+.vol-spine-row{
+  display:grid;grid-template-columns:68px 1fr;
+  border-bottom:2px solid var(--rule);
+}
+.vol-spine{
+  background:var(--ink);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;
+  padding:26px 0;
+}
+.vol-spine-text{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:var(--f-mono);font-size:6.5px;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;
+  color:rgba(255,255,255,.18);
+}
+.vol-spine-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--blue);
+}
+.vol-meta{padding:22px 26px}
+.vol-cat{
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--dim);
+  margin-bottom:7px;
+}
+.vol-title{
+  font-family:var(--f-display);
+  font-size:clamp(1.5rem,2.5vw,2.6rem);
+  letter-spacing:-1px;line-height:.9;
+  text-transform:uppercase;color:var(--ink);
+}
+.vol-content{padding:28px 32px 36px;flex:1}
+.vol-lead{
+  font-family:var(--f-serif);font-size:clamp(.95rem,1.4vw,1.1rem);
+  font-style:italic;color:var(--ink);line-height:1.55;
+  margin-bottom:16px;
+}
+.vol-desc{
+  font-family:var(--f-mono);font-size:.82rem;line-height:1.95;
+  color:var(--dim);
+}
+.vol-desc strong{color:var(--ink)}
+.vol-list{margin-top:20px;border-top:1px solid var(--rule)}
+.vol-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 0;border-bottom:1px solid var(--rule);
+  font-family:var(--f-mono);font-size:.8rem;line-height:1.55;color:var(--dim);
+}
+.vol-item strong{color:var(--ink)}
+.vol-bullet{
+  font-family:var(--f-display);font-size:1rem;
+  color:var(--blue);flex-shrink:0;margin-top:1px;
+}
+
+/* ─────────────────────────────────────
+   POR QUE FUNCIONA — mecanismo único
+───────────────────────────────────── */
+.why-wrap{
+  background:var(--ink);padding:88px 40px;
+  position:relative;overflow:hidden;
+}
+.why-wrap::before{
+  content:'JC';position:absolute;
+  bottom:-80px;right:-30px;
+  font-family:var(--f-display);
+  font-size:clamp(14rem,28vw,36rem);
+  color:rgba(255,255,255,.016);letter-spacing:-8px;
+  line-height:1;pointer-events:none;
+}
+.why-inner{
+  max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:72px;align-items:start;
+  position:relative;z-index:1;
+}
+.why-eyebrow{
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+}
+.why-eyebrow::after{content:'';flex:1;height:1px;background:rgba(184,132,30,.12)}
+.why-h{
+  font-family:var(--f-display);
+  font-size:clamp(3rem,5.5vw,6.5rem);
+  line-height:.87;letter-spacing:-2px;text-transform:uppercase;
+  color:var(--paper);margin-bottom:24px;
+}
+.why-h em{color:var(--gold2);font-style:normal}
+.why-p{
+  font-family:var(--f-mono);font-size:.83rem;line-height:1.95;
+  color:rgba(255,255,255,.4);margin-bottom:16px;
+}
+.why-p strong{color:rgba(255,255,255,.82)}
+.why-step-list{display:flex;flex-direction:column;gap:2px}
+.why-step{
+  background:rgba(255,255,255,.025);padding:22px 24px;
+  display:flex;gap:18px;align-items:flex-start;
+  border-left:3px solid transparent;
+  transition:all .2s;
+}
+.why-step:hover{background:rgba(255,255,255,.05);border-color:var(--gold)}
+.ws-num{
+  font-family:var(--f-display);font-size:2.4rem;
+  line-height:1;color:var(--gold2);flex-shrink:0;
+  min-width:40px;transition:transform .2s;
+}
+.why-step:hover .ws-num{transform:scale(1.08)}
+.ws-body{}
+.ws-title{
+  font-family:var(--f-display);
+  font-size:clamp(1rem,1.6vw,1.4rem);
+  letter-spacing:.5px;text-transform:uppercase;
+  color:var(--paper);margin-bottom:6px;
+}
+.ws-copy{
+  font-family:var(--f-mono);font-size:.8rem;line-height:1.8;
+  color:rgba(255,255,255,.35);
+}
+.ws-copy strong{color:rgba(255,255,255,.7)}
+
+/* ─────────────────────────────────────
+   O QUE VOCÊ VAI SENTIR
+───────────────────────────────────── */
+.feel-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;background:var(--rule);
+}
+.feel-card{
+  background:var(--cream);padding:40px 36px;
+  border-top:3px solid transparent;
+  transition:all .25s;
+}
+.feel-card:hover{border-color:var(--blue);background:var(--paper)}
+.fc-title{
+  font-family:var(--f-display);
+  font-size:clamp(1.25rem,2.1vw,1.9rem);
+  letter-spacing:-.5px;text-transform:uppercase;
+  color:var(--ink);margin-bottom:14px;line-height:1;
+}
+.fc-copy{
+  font-family:var(--f-mono);font-size:.82rem;
+  line-height:1.9;color:var(--dim);
+}
+.fc-copy strong{color:var(--ink)}
+.fc-source{
+  display:inline-block;margin-top:14px;
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:2.5px;text-transform:uppercase;color:var(--blue);
+}
+
+/* ─────────────────────────────────────
+   OFERTA
+───────────────────────────────────── */
+.offer-layout{
+  display:grid;grid-template-columns:1fr 380px;
+  gap:64px;align-items:start;
+}
+.offer-h{
+  font-family:var(--f-display);
+  font-size:clamp(4rem,8vw,10rem);
+  letter-spacing:-3px;line-height:.82;
+  text-transform:uppercase;color:var(--paper);
+  margin-bottom:24px;
+}
+.offer-h em{color:var(--gold2);font-style:normal}
+.offer-deal-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+  padding:9px 16px;margin-bottom:22px;
+}
+.odp-left{
+  font-family:var(--f-mono);font-size:8px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--gold2);
+}
+.odp-div{color:rgba(255,255,255,.1)}
+.odp-right{
+  font-family:var(--f-mono);font-size:8px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.3);text-decoration:line-through;
+}
+.offer-p{
+  font-family:var(--f-mono);font-size:.84rem;line-height:1.95;
+  color:rgba(255,255,255,.42);max-width:480px;margin-bottom:28px;
+}
+.offer-p strong{color:rgba(255,255,255,.82)}
+
+.offer-items{border-top:1px solid rgba(255,255,255,.07)}
+.oi{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);
+  font-family:var(--f-mono);font-size:.82rem;line-height:1.55;
+  color:rgba(255,255,255,.38);
+}
+.oi strong{color:rgba(255,255,255,.75)}
+.oi-tag{
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--blue);flex-shrink:0;min-width:52px;margin-top:2px;
+}
+
+/* OFFER CARD */
+.offer-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  padding:38px 32px;
+  position:sticky;top:64px;
+}
+.oc-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--blue);padding:5px 11px;
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:#fff;
+  margin-bottom:20px;
+}
+.oc-badge::before{
+  content:'';width:5px;height:5px;border-radius:50%;
+  background:#fff;animation:blink 1.4s infinite;
+}
+.oc-price-logic{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--f-mono);font-size:9px;
+  color:rgba(255,255,255,.22);letter-spacing:1px;
+  margin-bottom:4px;
+}
+.oc-price-logic .cross{text-decoration:line-through}
+.oc-price{
+  font-family:var(--f-display);
+  font-size:clamp(5rem,8vw,8.5rem);
+  line-height:.88;letter-spacing:-3px;color:#fff;
+  margin-bottom:3px;
+}
+.oc-price sup{
+  font-size:2rem;vertical-align:super;
+  color:var(--gold2);display:inline-block;margin-top:8px;
+}
+.oc-note{
+  font-family:var(--f-mono);font-size:8px;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(255,255,255,.18);
+  margin-bottom:20px;
+}
+.urgency-bar{
+  display:flex;align-items:flex-start;gap:9px;
+  background:rgba(192,43,43,.08);
+  border:1px solid rgba(192,43,43,.18);
+  padding:10px 14px;margin-bottom:20px;
+}
+.urg-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--red);animation:blink 1s infinite;
+  flex-shrink:0;margin-top:4px;
+}
+.urg-txt{
+  font-family:var(--f-mono);font-size:7.5px;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.35);line-height:1.7;
+}
+.urg-txt strong{color:rgba(255,255,255,.75)}
+.cta-main{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;background:var(--blue);color:#fff;
+  font-family:var(--f-display);font-size:22px;letter-spacing:3px;
+  text-transform:uppercase;text-decoration:none;
+  padding:20px;border:2px solid var(--blue);
+  transition:all .15s;
+}
+.cta-main:hover{background:var(--blue2);transform:scale(1.01)}
+.cta-arrow{transition:transform .25s}
+.cta-main:hover .cta-arrow{transform:translateX(6px)}
+.oc-divider{height:1px;background:rgba(255,255,255,.07);margin:20px 0}
+.oc-checklist{list-style:none;display:flex;flex-direction:column;gap:9px}
+.oc-checklist li{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--f-mono);font-size:8px;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.25);
+}
+.oc-checklist li::before{content:'✓';color:var(--gold2)}
+.oc-guarantee{
+  display:flex;align-items:center;gap:9px;
+  margin-top:16px;padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.06);
+  font-family:var(--f-mono);font-size:8px;letter-spacing:1.5px;
+  text-transform:uppercase;color:rgba(255,255,255,.2);
+}
+.oc-guarantee svg{flex-shrink:0;color:var(--gold2)}
+
+/* ─────────────────────────────────────
+   FAQ
+───────────────────────────────────── */
+.faq{border-top:1px solid rgba(255,255,255,.06)}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.06)}
+.faq-btn{
+  width:100%;background:none;border:none;
+  cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;padding:18px 0;
+  font-family:var(--f-display);
+  font-size:clamp(.95rem,1.65vw,1.45rem);
+  letter-spacing:.5px;text-transform:uppercase;
+  color:rgba(242,237,226,.55);text-align:left;
+  transition:color .2s;
+}
+.faq-btn:hover{color:var(--paper)}
+.faq-plus{
+  width:20px;height:20px;
+  border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-mono);font-size:13px;
+  color:rgba(255,255,255,.2);flex-shrink:0;
+  transition:all .2s;
+}
+.faq-item.open .faq-plus{
+  background:var(--blue);border-color:var(--blue);
+  color:#fff;transform:rotate(45deg);
+}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .38s ease}
+.faq-answer-inner{
+  padding-bottom:20px;
+  font-family:var(--f-mono);font-size:.82rem;line-height:1.9;
+  color:rgba(242,237,226,.35);max-width:640px;
+}
+.faq-answer-inner strong{color:rgba(242,237,226,.72)}
+
+/* ─────────────────────────────────────
+   FINAL CTA
+───────────────────────────────────── */
+.final{
+  background:var(--blue);padding:112px 40px;
+  position:relative;overflow:hidden;
+}
+.final::before{
+  content:'';position:absolute;
+  top:-140px;right:-140px;
+  width:700px;height:700px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.05);pointer-events:none;
+}
+.final::after{
+  content:'';position:absolute;
+  bottom:-60px;left:-60px;
+  width:300px;height:300px;border-radius:50%;
+  background:rgba(0,0,0,.07);pointer-events:none;
+}
+.final-inner{
+  max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:1fr auto;
+  gap:80px;align-items:center;
+  position:relative;z-index:1;
+}
+.final-ey{
+  font-family:var(--f-mono);font-size:7px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,.28);margin-bottom:16px;
+}
+.final-h{
+  font-family:var(--f-display);
+  font-size:clamp(3.5rem,7vw,9rem);
+  line-height:.84;letter-spacing:-3px;text-transform:uppercase;
+  color:#fff;margin-bottom:20px;
+}
+.final-h .outline{
+  color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,.22);
+  display:block;
+}
+.final-p{
+  font-family:var(--f-mono);font-size:.84rem;line-height:1.95;
+  color:rgba(255,255,255,.55);max-width:480px;
+}
+.final-p strong{color:#fff}
+.final-r{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:240px}
+.final-price{
+  font-family:var(--f-display);
+  font-size:clamp(5.5rem,9vw,11rem);
+  line-height:1;letter-spacing:-3px;
+  color:#fff;text-align:center;
+}
+.final-price sup{font-size:2rem;vertical-align:super;color:rgba(255,255,255,.4)}
+.final-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;background:#fff;color:var(--blue);
+  font-family:var(--f-display);font-size:20px;letter-spacing:3px;
+  text-transform:uppercase;text-decoration:none;
+  padding:20px 32px;white-space:nowrap;
+  transition:all .2s;
+}
+.final-cta:hover{background:var(--gold2);color:var(--ink);transform:scale(1.02)}
+.final-note{
+  font-family:var(--f-mono);font-size:7px;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(255,255,255,.2);text-align:center;
+}
+
+/* ─────────────────────────────────────
+   FOOTER
+───────────────────────────────────── */
+footer{
+  background:var(--ink);padding:22px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.footer-brand{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--f-display);font-size:13px;letter-spacing:3px;
+  color:rgba(255,255,255,.22);
+}
+.footer-disc{width:18px;height:18px;background:var(--blue);border-radius:50%}
+.footer-legal{
+  font-family:var(--f-mono);font-size:7.5px;letter-spacing:.5px;
+  color:rgba(255,255,255,.12);max-width:480px;
+  text-align:right;line-height:1.9;
+}
+
+/* ─────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────── */
+@keyframes fade-up{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s,transform .75s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.12s}
+.delay-2{transition-delay:.24s}
+.delay-3{transition-delay:.36s}
+.delay-4{transition-delay:.48s}
+
+/* ─────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────── */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr}
+  .hero-r{min-height:380px}
+  .manifesto-grid,
+  .mf-panel.full .mf-big-in,
+  .problem-grid,
+  .vol-grid,
+  .feel-grid,
+  .why-inner{grid-template-columns:1fr}
+  .mf-panel.full{grid-column:1}
+  .offer-layout{grid-template-columns:1fr}
+  .offer-card{position:static}
+  .final-inner{grid-template-columns:1fr;gap:40px}
+  .final-r{align-items:flex-start}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  nav,.section,footer,.final,.label-bar,.why-wrap{padding-left:20px;padding-right:20px}
+  .hero-l,.hero-r{padding:28px 22px}
+  .stats-row{grid-template-columns:1fr 1fr}
+  footer{flex-direction:column}
+  .footer-legal{text-align:left}
+  body{cursor:auto}
+  #c1,#c2{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="c1"></div>
+<div id="c2"></div>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-disc"></div>
+    Jazz Calisthenics
+  </a>
+  <div class="nav-offer">
+    <span class="nav-was">R$54</span>
+    <a href="https://pay.kiwify.com.br/ypro20E" class="nav-cta">2 volumes — R$27 →</a>
+  </div>
+</nav>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+
+  <div class="hero-l">
+    <div class="hero-eyebrow">2 volumes pelo preço de 1 — oferta de lançamento</div>
+
+    <div>
+      <h1 class="hero-h1">
+        <span>Seu</span>
+        <span class="stroke">Corpo</span>
+        <span>Sabe</span>
+        <span class="gold">Mais.</span>
+      </h1>
+      <p class="hero-sub">
+        Ele manda sinal o tempo todo. Cansaço que não passa. Treino que não responde. Foco que escorrega. Você não está quebrado — está operando sem o sistema certo. O Jazz Calisthenics é esse sistema.
+      </p>
+    </div>
+
+    <div class="hero-offer">
+      <div class="offer-badge">2 por 1 — cada livro R$27, leve os dois pelo mesmo preço</div>
+      <div class="price-row">
+        <span class="price-was">R$54,00</span>
+        <span class="price-save">− 50%</span>
+      </div>
+      <div class="price-main"><sup>R$</sup>27</div>
+      <div class="price-leg">Pagamento único · 2 volumes PDF · acesso vitalício</div>
+      <a href="https://pay.kiwify.com.br/ypro20E" class="btn-primary">
+        Garantir agora <span class="btn-arrow">→</span>
+      </a>
+      <div class="hero-guar">🛡 7 dias de garantia — devolução total sem burocracia</div>
+    </div>
+  </div>
+
+  <div class="hero-r">
+    <div class="hero-cat">JC-001 / JC-002 · Blue Note Series</div>
+    <div class="vinyl-wrap"><div class="vinyl"></div></div>
+    <div class="tracklist">
+      <div class="tl-hd">O que você leva hoje</div>
+      <div class="track"><span class="track-num">A1</span><span class="track-name">Jazzman Herbs Mix Master Pro™</span><span class="track-tag">14 ervas</span></div>
+      <div class="track"><span class="track-num">A2</span><span class="track-name">Protocolo Blue Note</span><span class="track-tag">6 hormônios</span></div>
+      <div class="track"><span class="track-num">A3</span><span class="track-name">Fórmulas de blend por objetivo</span><span class="track-tag">incluso</span></div>
+      <div class="track"><span class="track-num">A4</span><span class="track-name">PDF · qualquer dispositivo · vitalício</span><span class="track-tag">imediato</span></div>
+    </div>
+  </div>
+
+</section>
+
+<div class="label-bar">
+  <span class="lb-item">Jazz Calisthenics</span><span class="lb-dot">·</span>
+  <span class="lb-item">JC-001 / JC-002</span><span class="lb-dot">·</span>
+  <span class="lb-item"><strong>2 volumes</strong> por R$27</span><span class="lb-dot">·</span>
+  <span class="lb-item">PDF imediato</span><span class="lb-dot">·</span>
+  <span class="lb-item">Garantia <strong>7 dias</strong></span>
+</div>
+
+<!-- ════════════════ O QUE É ════════════════ -->
+<section class="section" id="oque">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="sh-num">01</span>
+      <div class="sh-text">
+        <h2 class="sh-title">Não é mais<br>um guia de <em>ervas.</em></h2>
+        <p class="sh-sub">Jazz não tem script — tem estrutura. O Jazz Calisthenics também.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="manifesto-grid">
+  <!-- Full-width manifesto -->
+  <div class="mf-panel full reveal">
+    <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center">
+      <div>
+        <div class="mf-eyebrow">A filosofia</div>
+        <h2 class="mf-h">
+          Jazz não é<br>
+          improvisação.<br>
+          É <em>estrutura</em><br>
+          com alma.
+        </h2>
+        <p class="mf-p">
+          Um músico de jazz domina teoria, instrumento, escalas — e então improvisa dentro disso com presença absoluta. <strong>O resultado não vem do acaso. Vem do domínio da estrutura.</strong><br><br>
+          O Jazz Calisthenics funciona igual. Você aprende o instrumento — seu corpo, sua bioquímica, seus hormônios. Entende o que está mal afinado. E então aplica o protocolo certo, na dose certa, no momento certo.<br><br>
+          <strong>Não é sobre seguir dieta ou tomar suplemento X. É sobre conhecer como o seu sistema funciona — e parar de operar abaixo do potencial por ignorância do mecanismo.</strong>
+        </p>
+      </div>
+      <div>
+        <div class="mf-quote">
+          "A diferença entre o músico que toca notas e o que toca música é a mesma entre o homem que compra suplemento e o que tem protocolo. As notas são iguais. O resultado, não."
+          <span class="mf-quote-attr">— Jazz Calisthenics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vol 1 teaser -->
+  <div class="mf-panel light-panel reveal">
+    <div class="mf-tag">Volume 01 · O que você aplica</div>
+    <div class="mf-h-light">14 ervas.<br>Protocolo<br>exato.</div>
+    <p class="mf-p-light">
+      Cada erva com dosagem exata, horário ideal, forma de extrato e as <strong>sinergias que multiplicam o efeito</strong>. Fórmulas de blend prontas. Protocolos de ciclagem documentados.
+    </p>
+    <span class="mf-link">Jazzman Herbs Mix Master Pro™ →</span>
+  </div>
+
+  <!-- Vol 2 teaser -->
+  <div class="mf-panel light-panel reveal delay-1">
+    <div class="mf-tag">Volume 02 · O terreno que suporta</div>
+    <div class="mf-h-light">6 hormônios.<br>Sistema<br>completo.</div>
+    <p class="mf-p-light">
+      Cortisol, testosterona, dopamina, insulina, GH, melatonina — <strong>cada um com mecanismo de desregulação, sinais do corpo e protocolo de correção</strong>.
+    </p>
+    <span class="mf-link">Protocolo Blue Note →</span>
+  </div>
+</div>
+
+<!-- ════════════════ O MECANISMO REAL ════════════════ -->
+<section class="section" id="mecanismo">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="sh-num">02</span>
+      <div class="sh-text">
+        <h2 class="sh-title">Não é<br>fraqueza.<br>É <em>bioquímica.</em></h2>
+        <p class="sh-sub">E bioquímica tem nome, mecanismo e protocolo. Aqui estão os quatro que mais travam homens entre 25 e 45 anos que treinam.</p>
+      </div>
+    </div>
+
+    <div class="problem-grid">
+
+      <div class="problem-card reveal">
+        <div class="pc-ghost">C</div>
+        <div class="pc-hormone">Cortisol</div>
+        <p class="pc-scene">Você dorme 8 horas. Acorda mais cansado do que foi dormir. Já aconteceu com você?</p>
+        <p class="pc-mechanism">
+          Não é o colchão. É cortisol elevado durante a madrugada mantendo seu sistema nervoso em estado de alerta — impedindo as fases de sono profundo onde GH é secretado e tecidos são reparados.<br><br>
+          <strong>O Protocolo Blue Note cobre os 4 gatilhos mais comuns dessa desregulação noturna</strong> — e o protocolo exato de Ritual Noturno: magnésio treonato, glicina e L-teanina com dosagem e horário específicos.
+        </p>
+        <span class="pc-solution">Protocolo noturno no Blue Note →</span>
+      </div>
+
+      <div class="problem-card reveal delay-1">
+        <div class="pc-ghost">T</div>
+        <div class="pc-hormone">Testosterona Livre</div>
+        <p class="pc-scene">"Exame voltou normal, doutor." Normal pra quem tem 70 anos, sim. Mas você não está se sentindo normal.</p>
+        <p class="pc-mechanism">
+          Testosterona total conta quase nada. Dois ladrões silenciosos agem sobre o que você produz: <strong>aromatase</strong> — converte testosterona em estrogênio — e <strong>SHBG</strong> — prende a testosterona e a torna biologicamente inativa.<br><br>
+          O Jazzman Herbs tem dois protocolos específicos: Tribulus (inibe aromatase via protodioscina) e Feno-Grego (bloqueia SHBG via saponinas esteroidais). <strong>Dosagem, horário, forma de extrato e ciclagem — tudo documentado.</strong>
+        </p>
+        <span class="pc-solution">Protocolo de testosterona livre →</span>
+      </div>
+
+      <div class="problem-card reveal">
+        <div class="pc-ghost">D</div>
+        <div class="pc-hormone">Dopamina</div>
+        <p class="pc-scene">Você começa a tarefa importante. Dois minutos depois está no celular sem saber como chegou lá.</p>
+        <p class="pc-mechanism">
+          Não é falta de disciplina. É dessensibilização de receptores dopaminérgicos — cada rolagem infinita, cada pico de recompensa fácil diminuiu a capacidade do córtex pré-frontal de sustentar foco.<br><br>
+          <strong>O Protocolo Blue Note tem um capítulo de recalibração dopaminérgica progressiva</strong> — sem abstinência total de nada. Inclui Mucuna Pruriens (precursora direta de dopamina) com dosagem exata e protocolo de uso.
+        </p>
+        <span class="pc-solution">Recalibração dopaminérgica →</span>
+      </div>
+
+      <div class="problem-card reveal delay-1">
+        <div class="pc-ghost">X</div>
+        <div class="pc-hormone">Xenoestrogênios</div>
+        <p class="pc-scene">Tem algo na sua rotina que imita estrogênio dentro do seu corpo. Toda hora. Sem você perceber.</p>
+        <p class="pc-mechanism">
+          Xenoestrogênios são compostos ambientais que entram no sistema endócrino e confundem receptores hormonais. Embalagens plásticas aquecidas, óleos vegetais refinados, produtos de higiene com parabenos, latas com BPA.<br><br>
+          <strong>O Protocolo Blue Note lista os 7 vetores mais comuns e a substituição específica pra cada um</strong> — mudanças cirúrgicas que têm impacto hormonal mensurável, sem precisar virar nômade orgânico.
+        </p>
+        <span class="pc-solution">Os 7 sabotadores no Blue Note →</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat reveal"><div class="stat-n">30%</div><div class="stat-l">Queda de testosterona<br>em homens ocidentais<br>nas últimas 2 décadas</div></div>
+  <div class="stat reveal delay-1"><div class="stat-n">14</div><div class="stat-l">Ervas com dosagem<br>exata, horário e<br>sinergias mapeadas</div></div>
+  <div class="stat reveal delay-2"><div class="stat-n">6</div><div class="stat-l">Hormônios cobertos<br>com protocolo<br>completo</div></div>
+  <div class="stat reveal delay-3"><div class="stat-n">R$27</div><div class="stat-l">Os 2 volumes pelo<br>preço de 1 —<br>enquanto durar</div></div>
+</div>
+
+<!-- ════════════════ SET LIST DE DOR ════════════════ -->
+<section class="section dark" id="dor">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="sh-num">03</span>
+      <div class="sh-text">
+        <h2 class="sh-title">Você treina.<br>Você tenta.<br><em>Algo trava.</em></h2>
+        <p class="sh-sub">Se você é consistente e ainda assim sente que está operando pela metade — pelo menos um desses bate direto.</p>
+      </div>
+    </div>
+
+    <div class="dor-list">
+      <div class="dor-item reveal">
+        <div class="dor-num">01</div>
+        <div class="dor-body">
+          <div class="dor-title">O resultado parou. Treino igual, corpo igual faz meses.</div>
+          <p class="dor-copy">Não é o treino que parou de funcionar — é o ambiente hormonal que não suporta mais crescimento. <strong>Músculo cresce quando testosterona disponível está alta, cortisol está controlado e GH noturno está sendo secretado.</strong> Se qualquer um dos três está comprometido, você pode dobrar volume de treino e nada muda. O bundle cobre os três com protocolo específico.</p>
+          <span class="dor-flag">Coberto nos 2 volumes</span>
+        </div>
+      </div>
+      <div class="dor-item reveal">
+        <div class="dor-num">02</div>
+        <div class="dor-body">
+          <div class="dor-title">Recuperação lenta. Sempre com dor, nunca de fato descansado.</div>
+          <p class="dor-copy">Recuperação lenta é inflamação que não fecha. <strong>A Farinha de Uva — uma das 14 ervas do Jazzman — tem estudos reduzindo marcadores inflamatórios pós-treino (IL-6 e TNF-alpha) em mais de 35%.</strong> O guia tem dosagem exata, horário ideal (imediatamente após o treino) e a combinação com Beterraba e Ginkgo que potencializa a recuperação vascular.</p>
+          <span class="dor-flag">Protocolo exato no Jazzman Herbs</span>
+        </div>
+      </div>
+      <div class="dor-item reveal">
+        <div class="dor-num">03</div>
+        <div class="dor-body">
+          <div class="dor-title">A libido não é mais a mesma — e você sabe que não era pra ser assim.</div>
+          <p class="dor-copy"><strong>Libido masculina depende de três mecanismos independentes: testosterona livre, dopamina e óxido nítrico.</strong> A maioria dos guias ataca um. O bundle tem a tríade completa — Tribulus + Maca + Catuaba + Beterraba — com proporções exatas que atuam nos três simultaneamente. Em 2 a 3 semanas de uso consistente.</p>
+          <span class="dor-flag">A tríade no Jazzman Herbs</span>
+        </div>
+      </div>
+      <div class="dor-item reveal">
+        <div class="dor-num">04</div>
+        <div class="dor-body">
+          <div class="dor-title">Já gastou com suplemento. Funcionou por 2 semanas. Depois nada.</div>
+          <p class="dor-copy"><strong>Suplemento sem protocolo de ciclagem perde eficácia.</strong> O corpo adapta. A diferença entre resultado sustentado e efeito temporário são quatro variáveis: dose, horário, forma de extrato e ciclagem. O Jazzman Herbs documenta as quatro pras 14 ervas — incluindo o ciclo 4-2 padrão e como usar o período "off" de forma estratégica pra manter sensibilidade.</p>
+          <span class="dor-flag">Ciclagem documentada no Jazzman</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ OS DOIS VOLUMES ════════════════ -->
+<section class="section" id="volumes">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="sh-num">04</span>
+      <div class="sh-text">
+        <h2 class="sh-title">Dois volumes.<br><em>Um sistema.</em></h2>
+        <p class="sh-sub">Um arruma o terreno. O outro planta o protocolo. Cada um sozinho entrega metade — os dois juntos entregam o sistema completo.</p>
+      </div>
+    </div>
+
+    <div class="vol-grid">
+      <div class="vol-card reveal">
+        <div class="vol-spine-row">
+          <div class="vol-spine">
+            <span class="vol-spine-text">Vol. 01</span>
+            <div class="vol-spine-dot"></div>
+            <span class="vol-spine-text">JC-001</span>
+          </div>
+          <div class="vol-meta">
+            <div class="vol-cat">Livro 01 de 02 · Ervas &amp; Protocolos</div>
+            <div class="vol-title">Jazzman Herbs<br>Mix Master Pro<br>Supreme Horse Power™</div>
+          </div>
+        </div>
+        <div class="vol-content">
+          <p class="vol-lead">"O manual de alquimia bioquímica masculina. 14 ervas, protocolo exato, sinergias que multiplicam."</p>
+          <p class="vol-desc">
+            Não é lista de suplementos. É um sistema com <strong>mecanismo de ação documentado pra cada erva, protocolo específico de uso e as 4 fórmulas de blend por objetivo</strong> — energia, foco, libido, recuperação e hormonal com proporções exatas (base 50–60%, suporte 30–40%, catalisador 10–20%).<br><br>
+            O capítulo de sinergias é o coração. Quatro combinações documentadas que multiplicam — não somam — o efeito: <strong>Sinergia da Energia Total</strong> (Guaraná + Ginseng + Beterraba), <strong>Cognição Superior</strong> (Ginkgo + Mucuna + Guaraná), <strong>Potência Sexual</strong> (Tribulus + Maca + Catuaba + Beterraba) e <strong>Sinergia Anabólica</strong> (Feno-Grego + Tribulus + Ashwagandha).
+          </p>
+          <div class="vol-list">
+            <div class="vol-item"><span class="vol-bullet">♩</span><span><strong>14 ervas</strong> com seção própria: mecanismo, dose, horário, extrato, contraindicações</span></div>
+            <div class="vol-item"><span class="vol-bullet">♩</span><span><strong>4 sinergias mapeadas</strong> com proporções exatas e protocolo de uso combinado</span></div>
+            <div class="vol-item"><span class="vol-bullet">♩</span><span><strong>Protocolos de ciclagem</strong> — ciclo 4-2, 5-2 semanal e abordagem avançada</span></div>
+            <div class="vol-item"><span class="vol-bullet">♩</span><span><strong>Tabela de blends por objetivo</strong> — base, suporte e catalisador em proporções prontas</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vol-card reveal delay-1">
+        <div class="vol-spine-row">
+          <div class="vol-spine" style="background:var(--blue)">
+            <span class="vol-spine-text" style="color:rgba(255,255,255,.25)">Vol. 02</span>
+            <div class="vol-spine-dot" style="background:var(--gold2)"></div>
+            <span class="vol-spine-text" style="color:rgba(255,255,255,.25)">JC-002</span>
+          </div>
+          <div class="vol-meta">
+            <div class="vol-cat">Livro 02 de 02 · Sistema Hormonal</div>
+            <div class="vol-title">Protocolo<br>Blue Note</div>
+          </div>
+        </div>
+        <div class="vol-content">
+          <p class="vol-lead">"As ervas certas no ambiente errado fazem metade do efeito. O Blue Note arruma o ambiente."</p>
+          <p class="vol-desc">
+            Cobre os 6 hormônios que determinam energia, foco, libido, composição corporal e qualidade de vida: <strong>cortisol, testosterona, dopamina, insulina, GH e melatonina</strong>. Cada um com capítulo próprio — mecanismo de desregulação, os sinais que seu corpo já dá hoje, e o protocolo de correção.<br><br>
+            Inclui o <strong>Ritual dos 60 Minutos</strong> — sequência matinal que define o perfil hormonal das próximas 16 horas. O protocolo de sono que pode aumentar em até 500% a produção de GH natural. E o capítulo sobre transmutação da energia sexual como ferramenta de foco e performance.
+          </p>
+          <div class="vol-list">
+            <div class="vol-item"><span class="vol-bullet">♩</span><span><strong>6 hormônios</strong> do zero: cortisol, testosterona, dopamina, insulina, GH, melatonina</span></div>
+            <div class="vol-item"><span class="vol-bullet">♩</span><span><strong>Ritual dos 60 Minutos</strong> — sequência com impacto hormonal imediato e acumulado</span></div>
+            <div class="vol-item"><span class="vol-bullet">♩</span><span><strong>Protocolo do sono</strong> para maximizar GH natural — temperatura, suplementos, rotina</span></div>
+            <div class="vol-item"><span class="vol-bullet">♩</span><span><strong>Nutrição hormonal</strong> + os 7 sabotadores invisíveis e como eliminar cada um</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ POR QUE FUNCIONA ════════════════ -->
+<div class="why-wrap">
+  <div class="why-inner">
+    <div class="reveal">
+      <div class="why-eyebrow">A proposta única</div>
+      <h2 class="why-h">Erva sem<br>terreno é<br>remédio sem<br><em>diagnóstico.</em></h2>
+      <p class="why-p">
+        O problema com a maioria dos guias de ervas é esse: eles te ensinam o remédio sem te ensinar a doença. E aí você toma Ashwagandha pra reduzir cortisol — funciona por duas semanas — e para de funcionar porque o ambiente ainda está produzindo o mesmo cortisol.<br><br>
+        <strong>O Jazz Calisthenics resolve os dois lados ao mesmo tempo.</strong> Volume 1 te dá as ervas certas com o protocolo exato. Volume 2 te ensina a construir o ambiente hormonal onde essas ervas têm efeito real, duradouro e progressivo.<br><br>
+        <strong>Essa sinergia entre os dois é a proposta única. E é por isso que os dois juntos por R$27 valem mais do que os dois separados por R$54.</strong>
+      </p>
+    </div>
+    <div class="why-step-list reveal delay-1">
+      <div class="why-step">
+        <div class="ws-num">1</div>
+        <div class="ws-body">
+          <div class="ws-title">Diagnóstico pelos sinais do corpo</div>
+          <p class="ws-copy">O Blue Note identifica qual hormônio está comprometido pelos <strong>sinais que você já está sentindo hoje</strong> — antes de qualquer exame.</p>
+        </div>
+      </div>
+      <div class="why-step">
+        <div class="ws-num">2</div>
+        <div class="ws-body">
+          <div class="ws-title">Ambiente primeiro</div>
+          <p class="ws-copy">Protocolo de estilo de vida, nutrição e sono que <strong>cria o terreno onde as ervas têm efeito real</strong>. Sem isso, é construir em areia.</p>
+        </div>
+      </div>
+      <div class="why-step">
+        <div class="ws-num">3</div>
+        <div class="ws-body">
+          <div class="ws-title">Ervas com protocolo por cima</div>
+          <p class="ws-copy">Com o ambiente arrumado, as 14 ervas do Jazzman têm <strong>efeito sinérgico — não aditivo</strong>. Combinação certa multiplica, não soma.</p>
+        </div>
+      </div>
+      <div class="why-step">
+        <div class="ws-num">4</div>
+        <div class="ws-body">
+          <div class="ws-title">Ciclagem pra manter sensibilidade</div>
+          <p class="ws-copy">O corpo adapta. <strong>A ciclagem documentada no guia é o que separa resultado sustentado de efeito que some em 3 semanas.</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ O QUE VOCÊ VAI SENTIR ════════════════ -->
+<section class="section" id="resultado">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="sh-num">05</span>
+      <div class="sh-text">
+        <h2 class="sh-title">O que <em>muda.</em><br>E quando.</h2>
+        <p class="sh-sub">Não em abstrato. O que você vai notar, semana a semana.</p>
+      </div>
+    </div>
+
+    <div class="feel-grid">
+      <div class="feel-card reveal">
+        <div class="fc-title">Você acorda e já está acordado de verdade</div>
+        <p class="fc-copy">Com cortisol controlado e GH noturno sendo secretado normalmente, o sono restaura. <strong>Você acorda com clareza, não com lentidão.</strong> O Ritual dos 60 Minutos amplifica isso — o efeito começa nos primeiros dias.</p>
+        <span class="fc-source">♩ Blue Note · cortisol + melatonina</span>
+      </div>
+      <div class="feel-card reveal delay-1">
+        <div class="fc-title">O treino volta a produzir resultado visível</div>
+        <p class="fc-copy">Testosterona livre aumentada + cortisol controlado + GH secretado = o ambiente certo pro músculo crescer. <strong>Não precisa treinar mais. Precisa que o treino que você já faz finalmente funcione.</strong> Em 3 a 6 semanas de protocolo.</p>
+        <span class="fc-source">♩ Jazzman Herbs · Sinergia Anabólica</span>
+      </div>
+      <div class="feel-card reveal delay-2">
+        <div class="fc-title">Energia que dura — sem pico, sem crash</div>
+        <p class="fc-copy">A Sinergia da Energia Total age via três mecanismos diferentes simultaneamente: <strong>liberação gradual de cafeína (Guaraná), ativação de ATP mitocondrial (Ginseng) e vasodilatação para entrega de oxigênio (Beterraba)</strong>. Quatro a seis horas de energia real.</p>
+        <span class="fc-source">♩ Jazzman Herbs · Sinergia Energia Total</span>
+      </div>
+      <div class="feel-card reveal">
+        <div class="fc-title">Foco que sustenta tarefas difíceis</div>
+        <p class="fc-copy">A recalibração dopaminérgica não é rápida — mas é real. <strong>Nas primeiras semanas você percebe que consegue se entediar sem pegar o celular. Isso é o sinal.</strong> Mucuna Pruriens + Ginkgo + protocolo de desconexão progressiva.</p>
+        <span class="fc-source">♩ Blue Note · dopamina</span>
+      </div>
+      <div class="feel-card reveal delay-1">
+        <div class="fc-title">Libido que te lembra quem você era</div>
+        <p class="fc-copy">Não é sobre frequência. É sobre desejo real. <strong>A tríade da Potência Sexual age nos três mecanismos que a libido masculina precisa: hormonal, sistema nervoso e vasodilatação.</strong> Em 2 a 3 semanas de uso consistente.</p>
+        <span class="fc-source">♩ Jazzman Herbs · Potência Sexual</span>
+      </div>
+      <div class="feel-card reveal delay-2">
+        <div class="fc-title">Você se reconhece de novo</div>
+        <p class="fc-copy">Testosterona otimizada não é só sobre músculos. É sobre <strong>assertividade, clareza, capacidade de tomar decisão sem hesitar</strong>. O homem que está presente na própria vida. Esse é o resultado de um sistema endócrino funcionando.</p>
+        <span class="fc-source">♩ Blue Note · testosterona</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ OFERTA ════════════════ -->
+<section class="section dark" id="oferta">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="sh-num">06</span>
+      <div class="sh-text">
+        <h2 class="sh-title">2 por 1.<br><em>R$27.</em><br>Enquanto durar.</h2>
+        <p class="sh-sub">Cada volume vale R$27. Você leva os dois pelo preço de um. Oferta de lançamento — sobe quando fechar.</p>
+      </div>
+    </div>
+
+    <div class="offer-layout">
+      <div class="reveal">
+        <div class="offer-deal-pill">
+          <span class="odp-left">2 volumes por R$27</span>
+          <span class="odp-div">·</span>
+          <span class="odp-right">valor normal R$54</span>
+        </div>
+        <h2 class="offer-h">O menor<br>risco que<br>você vai<br><em>tomar</em><br>hoje.</h2>
+        <p class="offer-p">
+          Dois PDFs que levaram anos pra ser destilados. Pra quem treina, tenta e sente que algo não está funcionando direito — esse bundle é a diferença entre continuar no escuro ou ter o diagnóstico e o protocolo.<br><br>
+          <strong>R$27 com garantia de 7 dias.</strong> Abriu, leu, achou que não vale — manda mensagem e devolvemos tudo. Sem formulário extenso, sem pergunta obrigatória. O risco é zero. O custo de não agir, não.
+        </p>
+        <div class="offer-items">
+          <div class="oi"><span class="oi-tag">Vol.1</span><span><strong>Jazzman Herbs Mix Master Pro™</strong> — 14 ervas, sinergias, ciclagem, blends por objetivo</span></div>
+          <div class="oi"><span class="oi-tag">Vol.2</span><span><strong>Protocolo Blue Note</strong> — 6 hormônios com mecanismo, diagnóstico e protocolo. Ritual dos 60 Min.</span></div>
+          <div class="oi"><span class="oi-tag">Incluso</span><span>Tabelas de blend prontas com proporções exatas por objetivo</span></div>
+          <div class="oi"><span class="oi-tag">Incluso</span><span>Protocolos de ciclagem completos — como usar o período off de forma estratégica</span></div>
+          <div class="oi"><span class="oi-tag">Formato</span><span>PDF · acesso imediato · qualquer dispositivo · vitalício · sem login</span></div>
+        </div>
+      </div>
+
+      <div class="offer-card reveal delay-2">
+        <div class="oc-badge">⚡ Oferta 2 por 1</div>
+        <div class="oc-price-logic">
+          <span class="cross">R$27</span>
+          <span>+</span>
+          <span class="cross">R$27</span>
+          <span>=</span>
+          <span class="cross">R$54</span>
+        </div>
+        <div class="oc-price"><sup>R$</sup>27</div>
+        <div class="oc-note">Pagamento único · 2 volumes · PDF vitalício</div>
+        <div class="urgency-bar">
+          <div class="urg-dot"></div>
+          <div class="urg-txt"><strong>Preço de lançamento.</strong> Quando fechar, cada volume volta a R$27 separado — R$54 no total.</div>
+        </div>
+        <a href="https://pay.kiwify.com.br/ypro20E" class="cta-main">
+          Garantir agora <span class="cta-arrow">→</span>
+        </a>
+        <div class="oc-divider"></div>
+        <ul class="oc-checklist">
+          <li>2 volumes completos em PDF</li>
+          <li>Acesso imediato após pagamento</li>
+          <li>Qualquer dispositivo, para sempre</li>
+          <li>Sem mensalidade ou renovação</li>
+          <li>Garantia de 7 dias sem perguntas</li>
+        </ul>
+        <div class="oc-guarantee">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Garantia 7 dias — 100% devolvido sem explicação
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FAQ ════════════════ -->
+<section class="section dark" id="faq">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="sh-num">07</span>
+      <div class="sh-text">
+        <h2 class="sh-title">Sem <em>rodeio.</em></h2>
+        <p class="sh-sub">As perguntas que aparecem antes de comprar, respondidas direto.</p>
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="faq-item reveal">
+        <button class="faq-btn" onclick="toggleFaq(this)">Como recebo? <div class="faq-plus">+</div></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Confirmou o pagamento, link de download disponível imediatamente. PDF direto no seu dispositivo. <strong>Sem aguardar e-mail, sem login, sem plataforma.</strong> Em menos de 2 minutos.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn" onclick="toggleFaq(this)">Funciona pra quem nunca usou ervas antes? <div class="faq-plus">+</div></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Sim. O guia foi escrito pra quem começa do zero. <strong>Cada erva tem seção própria com mecanismo de ação, dosagem progressiva, forma de extrato correta e alertas de quando não usar.</strong> Nenhum conhecimento prévio necessário.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn" onclick="toggleFaq(this)">Quanto preciso gastar além do guia? <div class="faq-plus">+</div></button>
+        <div class="faq-answer"><div class="faq-answer-inner">A maioria das ervas custa entre R$20 e R$60 em farmácias de manipulação. <strong>O guia te diz exatamente o que procurar, qual forma de extrato tem biodisponibilidade real — e o que evitar comprar errado.</strong> Você pode começar com 2 ou 3 ervas e expandir gradualmente.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn" onclick="toggleFaq(this)">Em quanto tempo começa a funcionar? <div class="faq-plus">+</div></button>
+        <div class="faq-answer"><div class="faq-answer-inner"><strong>O Ritual dos 60 Minutos tem efeito perceptível nos primeiros dias.</strong> Guaraná e Ginseng têm efeito nas primeiras horas. Intervenções hormonais mais profundas levam 2 a 4 semanas. O guia tem linha do tempo específica pra cada intervenção.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn" onclick="toggleFaq(this)">Tem contraindicações? <div class="faq-plus">+</div></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Sim — e estão documentadas. <strong>Cada erva tem alertas específicos para hipertensos, anticoagulantes e condições tireoidianas.</strong> A abordagem começa sempre pela dose mínima. Se você tem condição diagnosticada, o guia recomenda consultar um profissional antes.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn" onclick="toggleFaq(this)">E se eu não gostar? <div class="faq-plus">+</div></button>
+        <div class="faq-answer"><div class="faq-answer-inner"><strong>7 dias de garantia total.</strong> Pediu reembolso dentro do prazo, devolvemos 100% — sem formulário longo, sem pergunta obrigatória, sem processo complicado. R$27 com risco absolutamente zero.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FINAL CTA ════════════════ -->
+<section class="final">
+  <div class="final-inner">
+    <div>
+      <div class="final-ey">Jazz Calisthenics · Blue Note Series · Oferta de lançamento</div>
+      <h2 class="final-h">
+        Protocolo.
+        <span class="outline">Não milagre.</span>
+        Resultado.
+      </h2>
+      <p class="final-p">
+        Você sabe que algo está operando abaixo do que deveria. Você já tentou coisas que não sustentaram. O que faltou foi o sistema completo — o diagnóstico hormonal, o ambiente certo, as ervas certas com protocolo real.<br><br>
+        <strong>É isso que o bundle entrega. R$27. Dois volumes. Acesso em 2 minutos. Garantia de 7 dias.</strong><br><br>
+        A única pergunta que sobra é quanto tempo mais você vai operar pela metade.
+      </p>
+    </div>
+    <div class="final-r">
+      <div class="final-price"><sup>R$</sup>27</div>
+      <a href="https://pay.kiwify.com.br/ypro20E" class="final-cta">Garantir agora →</a>
+      <p class="final-note">2 volumes · PDF imediato · 7 dias garantia</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand"><div class="footer-disc"></div>Jazz Calisthenics</div>
+  <p class="footer-legal">© 2025 Jazz Calisthenics. Material educativo e informativo. Não substitui consulta médica ou orientação profissional. Consulte um médico antes de iniciar qualquer protocolo de suplementação.</p>
+</footer>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="t-item">⚡ Oferta 2 por 1</span><span class="t-sep">◆</span>
+    <span class="t-item">Cada livro vale <strong>R$27</strong> — leve os dois por R$27</span><span class="t-sep">◆</span>
+    <span class="t-item">Acesso em menos de 2 minutos</span><span class="t-sep">◆</span>
+    <span class="t-item">Garantia de <strong>7 dias</strong></span><span class="t-sep">◆</span>
+    <span class="t-item">Preço sobe quando fechar</span><span class="t-sep">◆</span>
+    <span class="t-item">14 ervas · 6 hormônios · sistema completo</span><span class="t-sep">◆</span>
+    <span class="t-item">⚡ Oferta 2 por 1</span><span class="t-sep">◆</span>
+    <span class="t-item">Cada livro vale <strong>R$27</strong> — leve os dois por R$27</span><span class="t-sep">◆</span>
+    <span class="t-item">Acesso em menos de 2 minutos</span><span class="t-sep">◆</span>
+    <span class="t-item">Garantia de <strong>7 dias</strong></span><span class="t-sep">◆</span>
+    <span class="t-item">Preço sobe quando fechar</span><span class="t-sep">◆</span>
+    <span class="t-item">14 ervas · 6 hormônios · sistema completo</span><span class="t-sep">◆</span>
+  </div>
+</div>
+
+<script>
+/* cursor */
+const c1=document.getElementById('c1'),c2=document.getElementById('c2');
+let mx=0,my=0,cx=0,cy=0;
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.left=mx+'px';c1.style.top=my+'px'},{passive:true});
+(function loop(){cx+=(mx-cx)*.13;cy+=(my-cy)*.13;c2.style.left=cx+'px';c2.style.top=cy+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{c1.style.width='14px';c1.style.height='14px';c1.style.background='var(--gold2)'});
+  el.addEventListener('mouseleave',()=>{c1.style.width='7px';c1.style.height='7px';c1.style.background='var(--blue)'});
+});
+
+/* nav */
+const nav=document.getElementById('main-nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60),{passive:true});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* faq */
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const ans=item.querySelector('.faq-answer');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>{
+    i.classList.remove('open');
+    i.querySelector('.faq-answer').style.maxHeight='0';
+  });
+  if(!isOpen){
+    item.classList.add('open');
+    ans.style.maxHeight=ans.scrollHeight+'px';
+  }
+}
+</script>
+</body>
+</html>
